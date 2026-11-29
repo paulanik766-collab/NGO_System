@@ -163,6 +163,12 @@ export const installmentAPI = {
   collectPayment: (data) => API.post('/installments/collect', data),
 };
 
+export const analyticsReportAPI = {
+  getAnalytics: () => API.get('/reports/analytics'),
+  getFinancialSummary: (params = {}) => API.get('/reports/financial-summary', { params }),
+  exportCSV: () => API.get('/reports/export-csv', { responseType: 'blob' }),
+};
+
 export default API;
 
 

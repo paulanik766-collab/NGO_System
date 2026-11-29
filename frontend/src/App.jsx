@@ -11,6 +11,7 @@ import ReceiptsPage from './pages/ReceiptsPage';
 import LoansPage from './pages/LoansPage';
 import DueOverduePage from './pages/DueOverduePage';
 import InstallmentsPage from './pages/InstallmentsPage';
+import ReportsPage from './pages/ReportsPage';
 import './styles/global.css';
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
             <Route path="/loans" element={<LoansPage />} />
             <Route path="/due-overdue" element={<DueOverduePage />} />
             <Route path="/installments" element={<InstallmentsPage />} />
+            <Route path="/reports" element={<ReportsPage />} />
           </Routes>
         </main>
       </div>

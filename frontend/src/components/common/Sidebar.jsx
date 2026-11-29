@@ -95,6 +95,13 @@ const Sidebar = () => {
           <span className="nav-icon">⚠️</span>
           <span>Due & Overdue</span>
         </NavLink>
+        <NavLink
+          to="/reports"
+          className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+        >
+          <span className="nav-icon">📈</span>
+          <span>Reports & Analytics</span>
+        </NavLink>
 
         <div className="nav-section-title" style={{ marginTop: '16px' }}>
           Team Workspaces (Stubs)

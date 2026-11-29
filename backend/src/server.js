@@ -17,6 +17,7 @@ const receiptRoutes = require('./routes/receiptRoutes');
 const loanRoutes = require('./routes/loanRoutes');
 const dueOverdueRoutes = require('./routes/dueOverdueRoutes');
 const installmentRoutes = require('./routes/installmentRoutes');
+const analyticsReportRoutes = require('./routes/analyticsReportRoutes');
 
 const app = express();
 
@@ -57,6 +58,9 @@ app.use('/api/receipts', receiptRoutes);
 // Member 2: Loan Management & Due/Overdue Management (Module 2)
 app.use('/api/loans', loanRoutes);
 app.use('/api/due-overdue', dueOverdueRoutes);
+
+// Member 2: Dashboard & Reports (Module 3)
+app.use('/api/reports', analyticsReportRoutes);
 
 
 // ─── 404 handler ────────────────────────────────────────────────────────────────
