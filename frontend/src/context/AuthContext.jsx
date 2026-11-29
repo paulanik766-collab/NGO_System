@@ -7,13 +7,29 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
     try {
       const saved = localStorage.getItem('ngo_user');
-      return saved ? JSON.parse(saved) : null;
+      if (!saved) return null;
+      const parsed = JSON.parse(saved);
+      if (parsed._id === 'default-admin-id' || !parsed.email) {
+        localStorage.removeItem('ngo_user');
+        localStorage.removeItem('ngo_token');
+        return null;
+      }
+      return parsed;
     } catch {
+      localStorage.removeItem('ngo_user');
+      localStorage.removeItem('ngo_token');
       return null;
     }
   });
 
-  const [token, setToken] = useState(() => localStorage.getItem('ngo_token') || null);
+  const [token, setToken] = useState(() => {
+    const t = localStorage.getItem('ngo_token');
+    if (!t || t === 'demo-jwt-token') {
+      localStorage.removeItem('ngo_token');
+      return null;
+    }
+    return t;
+  });
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
