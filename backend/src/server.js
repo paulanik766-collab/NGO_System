@@ -18,6 +18,8 @@ const loanRoutes = require('./routes/loanRoutes');
 const dueOverdueRoutes = require('./routes/dueOverdueRoutes');
 const installmentRoutes = require('./routes/installmentRoutes');
 const analyticsReportRoutes = require('./routes/analyticsReportRoutes');
+const authRoutes = require('./routes/authRoutes');
+const transactionRoutes = require('./routes/transactionRoutes');
 
 const app = express();
 
@@ -61,6 +63,10 @@ app.use('/api/due-overdue', dueOverdueRoutes);
 
 // Member 2: Dashboard & Reports (Module 3)
 app.use('/api/reports', analyticsReportRoutes);
+
+// Member 3 (Module 3): User Authentication & Role Management & Unified Transaction Management
+app.use('/api/auth', authRoutes);
+app.use('/api/transactions', transactionRoutes);
 
 
 // ─── 404 handler ────────────────────────────────────────────────────────────────
