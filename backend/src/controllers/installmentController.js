@@ -8,7 +8,7 @@
  * 3. Schedule generation previews (supporting Member 2 loan application & Member 3 views).
  * 4. Aggregated collection metrics, collection histories, and installment status tracking.
  */
-const mongoose = require('express');
+const mongoose = require('mongoose');
 const Loan = require('../models/Loan');
 const Member = require('../models/Member');
 const Employee = require('../models/Employee');
@@ -16,7 +16,7 @@ const InstallmentPayment = require('../models/InstallmentPayment');
 const { recordTransactionHelper } = require('./transactionController');
 const { generateRepaymentSchedule, calculateLoanFinancials } = require('../utils/loanCalculator');
 
-const isValidObjectId = (id) => mongoose.Types?.ObjectId?.isValid ? mongoose.Types.ObjectId.isValid(id) : /^[0-9a-fA-F]{24}$/.test(id);
+const isValidObjectId = (id) => mongoose.Types.ObjectId.isValid(id);
 
 /**
  * Generate unique receipt number: RCP-YYYYMMDD-XXXX

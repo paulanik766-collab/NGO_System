@@ -83,8 +83,30 @@ app.use((err, req, res, next) => {
 // ─── Start server ────────────────────────────────────────────────────────────────
 const PORT = process.env.PORT || 5000;
 
+const seedDefaultAdmin = async () => {
+  try {
+    const User = require('./models/User');
+    const existingAdmin = await User.findOne({ email: 'admin@ngo.org' });
+    if (!existingAdmin) {
+      await User.create({
+        name: 'System Admin',
+        email: 'admin@ngo.org',
+        password: 'password123',
+        role: 'admin',
+        phone: '01700000000',
+        branch: 'Head Office',
+        isActive: true,
+      });
+      console.log('Default Admin seeded: admin@ngo.org / password123');
+    }
+  } catch (err) {
+    console.error('Admin seed error:', err.message);
+  }
+};
+
 const startServer = async () => {
   await connectDB();
+  await seedDefaultAdmin();
   app.listen(PORT, () => {
     console.log(`NGO Management API running on http://localhost:${PORT}`);
     console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);

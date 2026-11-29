@@ -8,6 +8,16 @@ const mongoose = require('mongoose');
 // ─── Helper ────────────────────────────────────────────────────────────────────
 const isValidObjectId = (id) => mongoose.Types.ObjectId.isValid(id);
 
+const generateMemberId = async () => {
+  const lastMember = await Member.findOne({}, { memberId: 1 }).sort({ createdAt: -1 });
+  if (!lastMember || !lastMember.memberId) {
+    return 'MEM-1001';
+  }
+  const match = lastMember.memberId.match(/\d+$/);
+  const nextNum = match ? parseInt(match[0], 10) + 1 : 1001;
+  return `MEM-${nextNum}`;
+};
+
 // ─── GET /api/members ──────────────────────────────────────────────────────────
 // List all members, with optional search query (?search=...)
 const getMembers = async (req, res) => {
@@ -56,16 +66,20 @@ const createMember = async (req, res) => {
   try {
     const { memberId, fullName, phone, email, address, joinDate, status } = req.body;
 
-    // Check duplicate memberId
-    const existing = await Member.findOne({ memberId: memberId?.toString().toUpperCase() });
-    if (existing) {
-      return res.status(409).json({
-        success: false,
-        message: `Member ID "${memberId}" is already in use. Please choose a unique ID.`,
-      });
+    let assignedId = memberId ? memberId.toString().trim().toUpperCase() : '';
+    if (!assignedId) {
+      assignedId = await generateMemberId();
+    } else {
+      const existing = await Member.findOne({ memberId: assignedId });
+      if (existing) {
+        return res.status(409).json({
+          success: false,
+          message: `Member ID "${assignedId}" is already in use. Please choose a unique ID.`,
+        });
+      }
     }
 
-    const member = new Member({ memberId, fullName, phone, email, address, joinDate, status });
+    const member = new Member({ memberId: assignedId, fullName, phone, email, address, joinDate, status });
     const saved = await member.save();
 
     res.status(201).json({ success: true, message: 'Member registered successfully', data: saved });

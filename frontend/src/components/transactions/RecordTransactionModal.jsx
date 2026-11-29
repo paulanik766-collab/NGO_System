@@ -23,10 +23,11 @@ const RecordTransactionModal = ({ isOpen, onClose, onTransactionCreated }) => {
     if (isOpen) {
       memberAPI.getAll({ limit: 100 })
         .then((res) => {
-          if (res.data?.success && res.data.members) {
-            setMembers(res.data.members);
-            if (res.data.members.length > 0 && !formData.memberId) {
-              setFormData((prev) => ({ ...prev, memberId: res.data.members[0]._id }));
+          const list = res.data?.data || res.data?.members || [];
+          if (list.length > 0) {
+            setMembers(list);
+            if (!formData.memberId) {
+              setFormData((prev) => ({ ...prev, memberId: list[0]._id }));
             }
           }
         })

@@ -107,8 +107,13 @@ const createAccount = async (req, res) => {
 
     let accNumber = accountNumber?.trim()?.toUpperCase();
     if (!accNumber) {
-      const count = await SavingsAccount.countDocuments();
-      accNumber = `SAV-${String(count + 1).padStart(4, '0')}`;
+      const lastAcc = await SavingsAccount.findOne({}, { accountNumber: 1 }).sort({ createdAt: -1 });
+      let nextNum = 1001;
+      if (lastAcc && lastAcc.accountNumber) {
+        const match = lastAcc.accountNumber.match(/\d+$/);
+        if (match) nextNum = parseInt(match[0], 10) + 1;
+      }
+      accNumber = `SAV-${nextNum}`;
     }
 
     const existingNumber = await SavingsAccount.findOne({ accountNumber: accNumber });

@@ -91,7 +91,6 @@ const EmployeeForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) 
 
   const validate = () => {
     const errs = {};
-    if (!formData.employeeId.trim()) errs.employeeId = 'Employee ID is required';
     if (!formData.fullName.trim()) errs.fullName = 'Full Name is required';
     if (!formData.phone.trim()) errs.phone = 'Phone number is required';
     if (!formData.designation.trim()) errs.designation = 'Designation is required';
@@ -188,14 +187,14 @@ const EmployeeForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) 
 
           <div className="form-group">
             <label className="form-label">
-              Employee ID <span className="required">*</span>
+              Employee ID <span style={{ fontSize: '0.75rem', color: '#64748b' }}>(Auto-generated if empty)</span>
             </label>
             <input
               type="text"
               name="employeeId"
               value={formData.employeeId}
               onChange={handleChange}
-              placeholder={formData.staffType === 'Field Staff' ? 'e.g. FO-001' : 'e.g. ADM-001'}
+              placeholder="Auto-generated e.g. EMP-1001"
               className={`form-control ${errors.employeeId ? 'error' : ''}`}
               style={{ textTransform: 'uppercase' }}
             />

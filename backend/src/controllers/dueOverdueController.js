@@ -35,11 +35,12 @@ const getDueAndOverdueSummary = async (req, res) => {
     loans.forEach((loan) => {
       loan.installments.forEach((inst) => {
         if (inst.status !== 'Paid') {
+          const unpaid = Math.max(0, inst.amount - (inst.paidAmount || 0));
           const dueDate = new Date(inst.dueDate);
           if (dueDate < now) {
             // Overdue
             const overdueDays = getDaysDifference(dueDate);
-            totalOverdueAmount += inst.amount;
+            totalOverdueAmount += unpaid;
             totalOverdueCount += 1;
             defaulterMemberIds.add(loan.member?._id?.toString() || loan._id.toString());
             if (overdueDays >= 30) {
@@ -48,7 +49,7 @@ const getDueAndOverdueSummary = async (req, res) => {
           } else if (dueDate <= next7Days) {
             // Due within next 7 days
             upcomingDueCount += 1;
-            upcomingDueAmount += inst.amount;
+            upcomingDueAmount += unpaid;
           }
         }
       });
@@ -97,7 +98,7 @@ const getDefaultersList = async (req, res) => {
         let maxDaysOverdue = 0;
 
         overdueInstallments.forEach((inst) => {
-          loanOverdueAmount += inst.amount;
+          loanOverdueAmount += Math.max(0, inst.amount - (inst.paidAmount || 0));
           const days = getDaysDifference(inst.dueDate);
           if (days > maxDaysOverdue) {
             maxDaysOverdue = days;

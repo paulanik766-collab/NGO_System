@@ -7,24 +7,17 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
     try {
       const saved = localStorage.getItem('ngo_user');
-      return saved ? JSON.parse(saved) : {
-        _id: 'default-admin-id',
-        name: 'Jahurul Islam Prottoy',
-        email: 'admin@ngo.org',
-        role: 'admin',
-        branch: 'Mirpur Head Office',
-        isActive: true,
-      };
+      return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
     }
   });
 
-  const [token, setToken] = useState(() => localStorage.getItem('ngo_token') || 'demo-jwt-token');
+  const [token, setToken] = useState(() => localStorage.getItem('ngo_token') || null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (token && token !== 'demo-jwt-token') {
+    if (token) {
       authAPI.getMe()
         .then((res) => {
           if (res.data?.success && res.data.user) {
@@ -32,7 +25,9 @@ export const AuthProvider = ({ children }) => {
             localStorage.setItem('ngo_user', JSON.stringify(res.data.user));
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          logout();
+        });
     }
   }, [token]);
 
@@ -105,7 +100,7 @@ export const AuthProvider = ({ children }) => {
         user,
         token,
         role: user?.role || 'field_officer',
-        isAuthenticated: !!user,
+        isAuthenticated: !!user && !!token,
         loading,
         login,
         register,

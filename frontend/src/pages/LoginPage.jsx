@@ -170,6 +170,36 @@ const LoginPage = () => {
           </div>
         )}
 
+        {!isRegisterMode && (
+          <div style={{
+            background: '#f8fafc',
+            border: '1px solid #cbd5e1',
+            borderRadius: '6px',
+            padding: '10px 14px',
+            fontSize: '0.8125rem',
+            color: '#334155',
+            marginBottom: '16px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}>
+            <div>
+              <div style={{ fontWeight: 600, color: '#0f172a', marginBottom: '2px' }}>Default Admin Credentials:</div>
+              <div>Email: <code>admin@ngo.org</code> &nbsp;|&nbsp; Pass: <code>password123</code></div>
+            </div>
+            <button
+              type="button"
+              className="btn btn-outline-primary btn-sm"
+              style={{ fontSize: '0.75rem', padding: '3px 8px' }}
+              onClick={() => {
+                setFormData((prev) => ({ ...prev, email: 'admin@ngo.org', password: 'password123' }));
+              }}
+            >
+              Fill Admin
+            </button>
+          </div>
+        )}
+
         <form onSubmit={handleSubmit}>
           {isRegisterMode && (
             <>
