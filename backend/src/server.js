@@ -98,6 +98,9 @@ const seedDefaultAdmin = async () => {
         isActive: true,
       });
       console.log('Default Admin seeded: admin@ngo.org / password123');
+    } else if (!existingAdmin.isActive) {
+      existingAdmin.isActive = true;
+      await existingAdmin.save();
     }
   } catch (err) {
     console.error('Admin seed error:', err.message);

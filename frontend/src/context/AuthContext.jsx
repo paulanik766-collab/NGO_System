@@ -61,9 +61,12 @@ export const AuthProvider = ({ children }) => {
       }
       return { success: false, message: res.data?.message || 'Login failed' };
     } catch (err) {
+      const serverMsg = err.response?.data?.message;
       return {
         success: false,
-        message: err.response?.data?.message || 'Invalid email or password',
+        message: serverMsg || (err.code === 'ERR_NETWORK' || !err.response
+          ? 'Cannot connect to backend server. Please make sure backend is running on port 5000.'
+          : 'Invalid email or password'),
       };
     } finally {
       setLoading(false);

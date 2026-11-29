@@ -25,35 +25,6 @@ const LoginPage = () => {
     setErrorMsg('');
   };
 
-  const handleQuickDemoLogin = async (roleName, demoEmail, demoPass = 'password123') => {
-    setLoading(true);
-    setErrorMsg('');
-    setSuccessMsg('');
-
-    const res = await login({ email: demoEmail, password: demoPass });
-    if (res.success) {
-      setSuccessMsg(`Logged in successfully as ${roleName}`);
-      setTimeout(() => navigate('/'), 600);
-    } else {
-      await register({
-        name: `Demo ${roleName}`,
-        email: demoEmail,
-        password: demoPass,
-        role: roleName.toLowerCase().replace(' ', '_'),
-        branch: 'Mirpur Branch',
-        phone: '01700000000',
-      });
-      const retry = await login({ email: demoEmail, password: demoPass });
-      if (retry.success) {
-        setSuccessMsg(`Logged in successfully as ${roleName}`);
-        setTimeout(() => navigate('/'), 600);
-      } else {
-        setErrorMsg('Could not log in. Please try again.');
-      }
-    }
-    setLoading(false);
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -300,50 +271,6 @@ const LoginPage = () => {
           >
             {isRegisterMode ? 'Already have an account? Sign In' : "Don't have an account? Register new staff"}
           </button>
-        </div>
-
-        <div style={{ marginTop: '28px', borderTop: '1px solid #e2e8f0', paddingTop: '20px' }}>
-          <div style={{
-            fontSize: '0.75rem',
-            fontWeight: 700,
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em',
-            color: '#64748b',
-            marginBottom: '10px',
-            textAlign: 'center',
-          }}>
-            Quick Demo Stakeholder Logins
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-            <button
-              type="button"
-              className="btn btn-outline-primary btn-sm"
-              onClick={() => handleQuickDemoLogin('Admin', 'admin@ngo.org')}
-            >
-              👑 Admin
-            </button>
-            <button
-              type="button"
-              className="btn btn-outline-primary btn-sm"
-              onClick={() => handleQuickDemoLogin('Manager', 'manager@ngo.org')}
-            >
-              🏢 Branch Manager
-            </button>
-            <button
-              type="button"
-              className="btn btn-outline-primary btn-sm"
-              onClick={() => handleQuickDemoLogin('Accountant', 'accountant@ngo.org')}
-            >
-              💼 Accountant
-            </button>
-            <button
-              type="button"
-              className="btn btn-outline-primary btn-sm"
-              onClick={() => handleQuickDemoLogin('Field Officer', 'field@ngo.org')}
-            >
-              🏃 Field Officer
-            </button>
-          </div>
         </div>
       </div>
     </div>
