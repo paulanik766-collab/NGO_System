@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { analyticsReportAPI } from '../services/api';
-import { LoadingSpinner, Alert } from '../components/common/UIComponents';
+import { LoadingSpinner, Alert, Modal } from '../components/common/UIComponents';
 
 const ReportsPage = () => {
   const [analytics, setAnalytics] = useState(null);
@@ -11,6 +11,10 @@ const ReportsPage = () => {
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+
+  const [showCsvModal, setShowCsvModal] = useState(false);
+  const [csvContent, setCsvContent] = useState('');
+  const [isCsvLoading, setIsCsvLoading] = useState(false);
 
   const fetchReportsData = async () => {
     setIsLoading(true);
@@ -44,23 +48,16 @@ const ReportsPage = () => {
     fetchReportsData();
   };
 
-  const handleExportCSV = async () => {
+  const handleViewCSV = async () => {
+    setIsCsvLoading(true);
+    setShowCsvModal(true);
     try {
       const res = await analyticsReportAPI.exportCSV();
-      const blob = new Blob([res.data], { type: 'text/csv;charset=utf-8;' });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `NGO_Financial_Report_${new Date().toISOString().split('T')[0]}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.URL.revokeObjectURL(url);
+      setCsvContent(res.data || '');
     } catch (err) {
-      setAlert({
-        type: 'error',
-        message: 'Failed to download CSV export',
-      });
+      setCsvContent('Error: Could not retrieve CSV data from server.');
+    } finally {
+      setIsCsvLoading(false);
     }
   };
 
@@ -79,14 +76,11 @@ const ReportsPage = () => {
       <div className="page-header">
         <div>
           <h1>Reports & Analytics</h1>
-          <p>Visual analytics, active loan exposure, total collections, overdue tracking, and exportable financial reports</p>
+          <p>Visual analytics, active loan exposure, total collections, overdue tracking, and financial summaries</p>
         </div>
         <div style={{ display: 'flex', gap: '8px' }}>
-          <button className="btn btn-secondary" onClick={handleExportCSV}>
-            📥 Export CSV Report
-          </button>
-          <button className="btn btn-primary" onClick={() => window.print()}>
-            🖨️ Print Summary
+          <button className="btn btn-primary" onClick={handleViewCSV}>
+            📄 View CSV Report
           </button>
         </div>
       </div>
@@ -237,7 +231,7 @@ const ReportsPage = () => {
 
             <div className="card">
               <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <h3>Exportable Financial Summary Ledger</h3>
+                <h3>Financial Summary Ledger</h3>
                 <form onSubmit={handleFilterSubmit} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                   <input
                     type="date"
@@ -361,6 +355,46 @@ const ReportsPage = () => {
           </>
         )}
       </div>
+
+      {showCsvModal && (
+        <Modal
+          isOpen={showCsvModal}
+          title="CSV Report Preview"
+          onClose={() => setShowCsvModal(false)}
+        >
+          <div>
+            <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '12px' }}>
+              Below is the raw CSV data generated from the database:
+            </p>
+            {isCsvLoading ? (
+              <LoadingSpinner message="Generating CSV preview..." />
+            ) : (
+              <pre
+                style={{
+                  background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '6px',
+                  padding: '12px',
+                  fontSize: '0.75rem',
+                  maxHeight: '350px',
+                  overflowX: 'auto',
+                  overflowY: 'auto',
+                  whiteSpace: 'pre-wrap',
+                  wordBreak: 'break-all',
+                  fontFamily: 'monospace',
+                }}
+              >
+                {csvContent}
+              </pre>
+            )}
+            <div className="modal-footer" style={{ padding: '16px 0 0 0' }}>
+              <button className="btn btn-secondary" onClick={() => setShowCsvModal(false)}>
+                Close
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
     </div>
   );
 };
