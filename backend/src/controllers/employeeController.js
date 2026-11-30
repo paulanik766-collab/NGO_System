@@ -9,6 +9,16 @@ const FieldOfficerAssignment = require('../models/FieldOfficerAssignment');
 
 const isValidObjectId = (id) => mongoose.Types.ObjectId.isValid(id);
 
+const generateEmployeeId = async () => {
+  const lastEmp = await Employee.findOne({}, { employeeId: 1 }).sort({ createdAt: -1 });
+  if (!lastEmp || !lastEmp.employeeId) {
+    return 'EMP-1001';
+  }
+  const match = lastEmp.employeeId.match(/\d+$/);
+  const nextNum = match ? parseInt(match[0], 10) + 1 : 1001;
+  return `EMP-${nextNum}`;
+};
+
 // ─── GET /api/employees ────────────────────────────────────────────────────────
 // List employees with multi-criteria search, filters, pagination, and sorting
 const getEmployees = async (req, res) => {
@@ -197,21 +207,24 @@ const createEmployee = async (req, res) => {
       notes,
     } = req.body;
 
-    if (!employeeId || !fullName || !phone) {
+    if (!fullName || !phone) {
       return res.status(400).json({
         success: false,
-        message: 'Employee ID, Full Name, and Phone are required.',
+        message: 'Full Name and Phone are required.',
       });
     }
 
-    // Check duplicate employeeId
-    const formattedId = employeeId.toString().trim().toUpperCase();
-    const existingId = await Employee.findOne({ employeeId: formattedId });
-    if (existingId) {
-      return res.status(409).json({
-        success: false,
-        message: `Employee ID "${formattedId}" is already assigned to another staff member.`,
-      });
+    let formattedId = employeeId ? employeeId.toString().trim().toUpperCase() : '';
+    if (!formattedId) {
+      formattedId = await generateEmployeeId();
+    } else {
+      const existingId = await Employee.findOne({ employeeId: formattedId });
+      if (existingId) {
+        return res.status(409).json({
+          success: false,
+          message: `Employee ID "${formattedId}" is already assigned to another staff member.`,
+        });
+      }
     }
 
     // Check duplicate email if provided

@@ -31,7 +31,6 @@ const MemberForm = ({ initialData, onSubmit, onCancel, isLoading }) => {
 
   const validate = () => {
     const newErrors = {};
-    if (!formData.memberId.trim()) newErrors.memberId = 'Member ID is required';
     if (!formData.fullName.trim()) newErrors.fullName = 'Full Name is required';
     else if (formData.fullName.trim().length < 2) newErrors.fullName = 'Name must be at least 2 characters';
 
@@ -70,13 +69,13 @@ const MemberForm = ({ initialData, onSubmit, onCancel, isLoading }) => {
       <div className="form-row">
         <div className="form-group">
           <label className="form-label">
-            Member ID <span className="required">*</span>
+            Member ID <span style={{ fontSize: '0.75rem', color: '#64748b' }}>(Auto-generated if empty)</span>
           </label>
           <input
             type="text"
             name="memberId"
             className={`form-control ${errors.memberId ? 'error' : ''}`}
-            placeholder="e.g. MEM-001"
+            placeholder="Auto-generated e.g. MEM-1001"
             value={formData.memberId}
             onChange={handleChange}
             disabled={isLoading || Boolean(initialData)}
