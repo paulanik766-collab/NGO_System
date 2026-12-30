@@ -4,7 +4,6 @@ import { useAuth } from '../context/AuthContext';
 import CreateUserModal from '../components/users/CreateUserModal';
 
 const UsersPage = () => {
-  const { user: currentUser, switchRole } = useAuth();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -127,7 +126,7 @@ const UsersPage = () => {
             </h1>
           </div>
           <p style={{ color: '#64748b', margin: 0 }}>
-            Member 3 (Module 3) • Secure JWT authentication and Role-Based Access Control (RBAC)
+            User accounts, role permissions, and access control
           </p>
         </div>
 
@@ -157,7 +156,7 @@ const UsersPage = () => {
 
       <div className="card" style={{ padding: '20px', marginBottom: '24px', background: '#f8fafc', border: '1px solid #e2e8f0' }}>
         <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#334155', marginBottom: '12px' }}>
-          SE331 Role-Based Access Control (RBAC) Matrix
+          Role-Based Access Control (RBAC) Matrix
         </h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
           <div style={{ background: '#ffffff', padding: '14px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
@@ -184,25 +183,6 @@ const UsersPage = () => {
               Field visits, collecting installment and savings payments, issuing money receipts, and updating member profiles.
             </p>
           </div>
-        </div>
-
-        <div style={{ marginTop: '16px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.8125rem', color: '#475569', fontWeight: 600 }}>Switch Active Persona for Testing:</span>
-          {['admin', 'manager', 'accountant', 'field_officer'].map((r) => (
-            <button
-              key={r}
-              type="button"
-              className={`btn btn-sm ${currentUser?.role === r ? 'btn-primary' : 'btn-outline-primary'}`}
-              style={{ textTransform: 'capitalize' }}
-              onClick={() => {
-                switchRole(r);
-                setAlertMsg({ type: 'success', text: `Switched active testing role to ${r.toUpperCase()}` });
-                setTimeout(() => setAlertMsg(null), 2500);
-              }}
-            >
-              {r.replace('_', ' ')}
-            </button>
-          ))}
         </div>
       </div>
 

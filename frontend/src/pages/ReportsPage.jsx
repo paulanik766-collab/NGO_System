@@ -53,7 +53,9 @@ const ReportsPage = () => {
     setShowCsvModal(true);
     try {
       const res = await analyticsReportAPI.exportCSV();
-      setCsvContent(res.data || '');
+      const textData =
+        res.data instanceof Blob ? await res.data.text() : String(res.data || '');
+      setCsvContent(textData);
     } catch (err) {
       setCsvContent('Error: Could not retrieve CSV data from server.');
     } finally {
@@ -155,7 +157,7 @@ const ReportsPage = () => {
                           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', fontSize: '0.85rem' }}>
                             <strong>{t.month}</strong>
                             <span>
-                              Disbursed: ৳{t.loanDisbursed.toLocaleString()} | Collected: ৳{t.collections.toLocaleString()}
+                              Disbursed: ৳{(t.loanDisbursed || 0).toLocaleString()} | Collected: ৳{(t.collections || 0).toLocaleString()}
                             </span>
                           </div>
                           <div style={{ height: '8px', background: '#e2e8f0', borderRadius: '4px', overflow: 'hidden', display: 'flex' }}>
@@ -220,7 +222,7 @@ const ReportsPage = () => {
                       {purposeList.map((p, idx) => (
                         <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem' }}>
                           <span>{p.purpose}</span>
-                          <strong>৳{p.amount.toLocaleString()}</strong>
+                          <strong>৳{(p.amount || 0).toLocaleString()}</strong>
                         </div>
                       ))}
                     </div>
@@ -315,13 +317,13 @@ const ReportsPage = () => {
                               <div>{r.memberName}</div>
                               <small style={{ color: '#64748b' }}>{r.memberId}</small>
                             </td>
-                            <td>৳{r.principal.toLocaleString()}</td>
-                            <td>৳{r.totalPayable.toLocaleString()}</td>
-                            <td style={{ color: '#16a34a', fontWeight: 600 }}>৳{r.totalCollected.toLocaleString()}</td>
-                            <td style={{ color: '#dc2626', fontWeight: 600 }}>৳{r.outstanding.toLocaleString()}</td>
+                            <td>৳{(r.principal || 0).toLocaleString()}</td>
+                            <td>৳{(r.totalPayable || 0).toLocaleString()}</td>
+                            <td style={{ color: '#16a34a', fontWeight: 600 }}>৳{(r.totalPaid ?? r.totalCollected ?? 0).toLocaleString()}</td>
+                            <td style={{ color: '#dc2626', fontWeight: 600 }}>৳{(r.outstanding || 0).toLocaleString()}</td>
                             <td>
-                              {r.overdue > 0 ? (
-                                <span style={{ color: '#dc2626', fontWeight: 700 }}>৳{r.overdue.toLocaleString()}</span>
+                              {(r.overdue || 0) > 0 ? (
+                                <span style={{ color: '#dc2626', fontWeight: 700 }}>৳{(r.overdue || 0).toLocaleString()}</span>
                               ) : (
                                 <span style={{ color: '#16a34a' }}>৳0</span>
                               )}
@@ -364,7 +366,7 @@ const ReportsPage = () => {
         >
           <div>
             <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '12px' }}>
-              Below is the raw CSV data generated from the database:
+              Financial summary CSV report:
             </p>
             {isCsvLoading ? (
               <LoadingSpinner message="Generating CSV preview..." />
@@ -379,12 +381,11 @@ const ReportsPage = () => {
                   maxHeight: '350px',
                   overflowX: 'auto',
                   overflowY: 'auto',
-                  whiteSpace: 'pre-wrap',
-                  wordBreak: 'break-all',
+                  whiteSpace: 'pre',
                   fontFamily: 'monospace',
                 }}
               >
-                {csvContent}
+                {csvContent || 'No CSV data available.'}
               </pre>
             )}
             <div className="modal-footer" style={{ padding: '16px 0 0 0' }}>

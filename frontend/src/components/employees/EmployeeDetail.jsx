@@ -106,7 +106,7 @@ const EmployeeDetail = ({ employee, activeAssignmentsCount = 0, onEdit, onChange
           }}
         >
           <div>
-            <strong>✓ Field Officer Status:</strong> Eligible for Member 1 field tracking & member assignments.
+            <strong>✓ Field Officer Status:</strong> Eligible for field tracking & member assignments.
           </div>
           {activeAssignmentsCount > 0 ? (
             <span className="badge badge-active">

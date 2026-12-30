@@ -129,7 +129,7 @@ const InstallmentsPage = () => {
       <div className="page-header">
         <div>
           <h1>Installment Management</h1>
-          <p>SE331 Member 3 • Repayment Schedule Generation & Installment Collections (Module 2)</p>
+          <p>Repayment Schedule Generation & Installment Collections</p>
         </div>
         <div style={{ display: 'flex', gap: '8px' }}>
           <button className="btn btn-secondary" onClick={() => setShowSimulator(true)}>
@@ -139,14 +139,6 @@ const InstallmentsPage = () => {
       </div>
 
       <div className="page-content">
-        {/* Module Scope Notice for SE331 Evaluator */}
-        <div className="alert alert-info" style={{ marginBottom: '20px' }}>
-          <span className="alert-icon">💳</span>
-          <div>
-            <strong>Member 3 Scope (Module 2):</strong> Automated calculation and generation of repayment schedules upon loan disbursement, along with collecting and recording installment payments with receipt generation. Integrated with Member 2's Loan Management and Member 1's Field Officers.
-          </div>
-        </div>
-
         {alert && <Alert type={alert.type} message={alert.message} onClose={() => setAlert(null)} />}
 
         {/* ─── Top Stats Cards ──────────────────────────────────────── */}

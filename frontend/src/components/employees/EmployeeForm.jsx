@@ -433,7 +433,7 @@ const EmployeeForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) 
               <span>
                 <strong>Eligible for Field Officer Assignments</strong>
                 <div style={{ fontSize: '0.75rem', color: 'var(--gray-500)' }}>
-                  (Enables assignment in Member 1 Field Tracking module)
+                  (Enables assignment for field tracking)
                 </div>
               </span>
             </label>

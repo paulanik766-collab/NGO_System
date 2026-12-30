@@ -174,7 +174,7 @@ export const installmentAPI = {
 export const analyticsReportAPI = {
   getAnalytics: () => API.get('/reports/analytics'),
   getFinancialSummary: (params = {}) => API.get('/reports/financial-summary', { params }),
-  exportCSV: () => API.get('/reports/export-csv', { responseType: 'blob' }),
+  exportCSV: () => API.get('/reports/export-csv', { responseType: 'text' }),
 };
 
 export const authAPI = {

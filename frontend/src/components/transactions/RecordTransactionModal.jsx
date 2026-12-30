@@ -111,7 +111,7 @@ const RecordTransactionModal = ({ isOpen, onClose, onTransactionCreated }) => {
               Record Financial Transaction
             </h3>
             <p style={{ margin: 0, fontSize: '0.8125rem', color: '#64748b' }}>
-              Member 3 Unified Central Ledger
+              Unified Central Ledger
             </p>
           </div>
           <button

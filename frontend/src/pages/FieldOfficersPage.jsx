@@ -133,7 +133,7 @@ const FieldOfficersPage = () => {
           <div className="card-header">
             <h3>Field Officers Directory ({officers.length})</h3>
             <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
-              From Employee Model (Member 3 Scaffold)
+              Active Field Staff
             </span>
           </div>
           <div className="card-body">

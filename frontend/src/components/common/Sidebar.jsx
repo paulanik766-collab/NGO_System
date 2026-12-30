@@ -24,7 +24,7 @@ const Sidebar = () => {
     <aside className="sidebar">
       <div className="sidebar-logo">
         <h2>NGO System</h2>
-        <span>SE331 • Group 04 (C2)</span>
+        <span>Microfinance & Operations</span>
       </div>
 
       <nav className="sidebar-nav">
@@ -38,8 +38,8 @@ const Sidebar = () => {
           <span>Dashboard</span>
         </NavLink>
 
-        <div className="nav-section-title" style={{ marginTop: '16px', color: '#38bdf8' }}>
-          Member 3 Tasks (Active)
+        <div className="nav-section-title" style={{ marginTop: '16px' }}>
+          Administration & Finance
         </div>
         <NavLink
           to="/employees"
@@ -71,7 +71,7 @@ const Sidebar = () => {
         </NavLink>
 
         <div className="nav-section-title" style={{ marginTop: '16px' }}>
-          Member 1 Tasks
+          Members & Savings
         </div>
         <NavLink
           to="/members"
@@ -103,7 +103,7 @@ const Sidebar = () => {
         </NavLink>
 
         <div className="nav-section-title" style={{ marginTop: '16px' }}>
-          Member 2 Tasks
+          Credit & Analytics
         </div>
         <NavLink
           to="/verification"

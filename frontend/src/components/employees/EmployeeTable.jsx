@@ -106,7 +106,7 @@ const EmployeeTable = ({
               <td>
                 {emp.isFieldOfficer ? (
                   <span
-                    title="Available for Member 1 Field Officer Assignments"
+                    title="Available for Field Officer Assignments"
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',

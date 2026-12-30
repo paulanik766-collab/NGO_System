@@ -74,14 +74,14 @@ const DashboardPage = () => {
       <div className="page-header">
         <div>
           <h1>NGO Management System</h1>
-          <p>Group 04, Section C2 — SE331 Software Engineering Design Capstone</p>
+          <p>Overview of microfinance operations, members, staff, and savings</p>
         </div>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           <Link to="/employees" className="btn btn-primary">
-            Manage Employees (M3)
+            Manage Employees
           </Link>
           <Link to="/installments" className="btn btn-primary" style={{ backgroundColor: '#2563eb', borderColor: '#2563eb' }}>
-            💳 Installments (M3)
+            💳 Installments
           </Link>
           <Link to="/members" className="btn btn-secondary">
             Manage Members
@@ -100,19 +100,11 @@ const DashboardPage = () => {
 
 
       <div className="page-content">
-        <div className="alert alert-info" style={{ marginBottom: '24px' }}>
-          <span className="alert-icon">ℹ</span>
-          <div>
-            <strong>Integrated Overview:</strong> Member 1 (<strong>Member Management, Officer Assignments, Savings Management & Receipt Generation</strong>), Member 2 (<strong>Member Verification</strong>), and Member 3 (<strong>Employee Management</strong>) are active in this system.
-          </div>
-        </div>
-
-        {/* Stats Grid */}
         <div className="stats-grid">
           <div className="stat-card">
             <div className="stat-icon">👔</div>
             <div className="stat-value" style={{ color: '#4f46e5' }}>{stats.totalEmployees}</div>
-            <div className="stat-label">Total Staff (Member 3)</div>
+            <div className="stat-label">Total Staff</div>
           </div>
           <div className="stat-card">
             <div className="stat-icon">👥</div>
@@ -154,7 +146,7 @@ const DashboardPage = () => {
           {/* Member 3 Staff Summary */}
           <div className="card">
             <div className="card-header">
-              <h3>Recent Staff Profiles (M3)</h3>
+              <h3>Recent Staff Profiles</h3>
               <Link to="/employees" className="btn btn-secondary btn-sm">
                 View All
               </Link>

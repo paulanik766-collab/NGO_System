@@ -75,7 +75,7 @@ const LoginPage = () => {
             {isRegisterMode ? 'Create Staff Account' : 'NGO System Login'}
           </h2>
           <p style={{ color: '#64748b', fontSize: '0.875rem' }}>
-            SE331 Member 3 • Secure JWT & Role-Based Access Control
+            Secure Role-Based Staff Portal
           </p>
         </div>
 

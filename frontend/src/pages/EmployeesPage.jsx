@@ -172,7 +172,7 @@ const EmployeesPage = () => {
       <div className="page-header">
         <div>
           <h1>Employee Management</h1>
-          <p>SE331 Member 3 • Administrative & Field Staff Profiles, Designations, and Employment Statuses</p>
+          <p>Administrative & Field Staff Profiles, Designations, and Employment Statuses</p>
         </div>
         <button className="btn btn-primary" onClick={() => setShowCreateModal(true)}>
           + Register New Employee
@@ -180,14 +180,6 @@ const EmployeesPage = () => {
       </div>
 
       <div className="page-content">
-        {/* Module Scope Notice for SE331 Evaluator */}
-        <div className="alert alert-info" style={{ marginBottom: '20px' }}>
-          <span className="alert-icon">👔</span>
-          <div>
-            <strong>Member 3 Scope:</strong> Full CRUD operations for administrative and field staff profiles, managing designations, and employment statuses (Active, Inactive, On Leave, Probation, Terminated). Integrated with Member 1's Field Officer Assignment module.
-          </div>
-        </div>
-
         {alert && <Alert type={alert.type} message={alert.message} onClose={() => setAlert(null)} />}
 
         {/* ─── Top Statistics Cards ─────────────────────────────────── */}

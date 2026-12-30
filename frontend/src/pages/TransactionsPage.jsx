@@ -169,7 +169,7 @@ const TransactionsPage = () => {
             </h1>
           </div>
           <p style={{ color: '#64748b', margin: 0 }}>
-            Member 3 (Module 3) • Unified financial records for loans, installment collections, and savings
+            Unified financial records for loans, installment collections, and savings
           </p>
         </div>
 
